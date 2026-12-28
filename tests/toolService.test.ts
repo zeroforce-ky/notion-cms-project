@@ -8,6 +8,7 @@ const record = (name: string, rating: number | null, override = {}) => ({
   description: "설명",
   url: "https://example.com",
   rating,
+  createdAt: "2026-01-01T00:00:00.000Z",
   ...override,
 });
 
@@ -36,6 +37,20 @@ describe("ToolService", () => {
     expect(warn).toHaveBeenCalledOnce();
     expect(warn.mock.calls[0][0]).toContain("오류");
     expect(warn.mock.calls[0][0]).toContain("url");
+  });
+
+  it("등록한 지 7일이 안 된 항목만 새 항목이다", async () => {
+    const service = createToolService({
+      repository: {
+        findPublished: async () => [
+          record("최근", 3, { createdAt: "2026-03-03T00:00:01.000Z" }),
+          record("경계", 2, { createdAt: "2026-03-03T00:00:00.000Z" }),
+        ],
+      },
+      now: () => new Date("2026-03-10T00:00:00.000Z"),
+    });
+
+    expect((await service.list()).map((tool) => tool.isNew)).toEqual([true, false]);
   });
 
   it("항목이 없으면 빈 목록이다", async () => {

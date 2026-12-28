@@ -7,6 +7,7 @@ const page = (id: string) => ({
   object: "page",
   id,
   url: "https://notion.so/page",
+  created_time: "2026-01-01T00:00:00.000Z",
   properties: {
     이름: { type: "title", title: richText("Claude") },
     카테고리: { type: "select", select: { name: "챗봇" } },
@@ -35,6 +36,7 @@ describe("NotionToolRepository", () => {
       description: "AI 도구",
       url: "https://claude.ai",
       rating: null,
+      createdAt: "2026-01-01T00:00:00.000Z",
     });
     expect(query.mock.calls[0][0]).toMatchObject({
       data_source_id: "source",

@@ -9,6 +9,7 @@ const valid = {
   description: "AI 어시스턴트",
   url: "https://claude.ai",
   rating: 5,
+  createdAt: "2026-01-01T00:00:00.000Z",
 };
 
 describe("toolSchema", () => {

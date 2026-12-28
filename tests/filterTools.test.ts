@@ -9,6 +9,8 @@ const tool = (name: string, category: Tool["category"], description: string): To
   description,
   url: "https://example.com",
   rating: null,
+  createdAt: "2026-01-01T00:00:00.000Z",
+  isNew: false,
 });
 
 // 평점순으로 정렬된 상태로 전달된다

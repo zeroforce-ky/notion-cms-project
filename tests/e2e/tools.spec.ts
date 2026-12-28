@@ -8,6 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test("평점순 목록, 카테고리, 검색, 정렬이 함께 동작한다", async ({ page }) => {
   await expect(titles(page)).toHaveText(["Alpha", "Gamma", "Beta"]);
+  await expect(page.getByText("NEW", { exact: true })).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Alpha 바로가기 (새 탭)" })).toHaveAttribute(
     "target",
     "_blank",

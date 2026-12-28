@@ -9,7 +9,10 @@ export function ToolCard({ tool }: { tool: Tool }) {
     <Card className="h-full">
       <CardHeader className="flex items-start justify-between gap-2">
         <CardTitle className="break-words">{tool.name}</CardTitle>
-        <Badge variant="secondary">{tool.category}</Badge>
+        <div className="flex shrink-0 gap-1">
+          {tool.isNew && <Badge>NEW</Badge>}
+          <Badge variant="secondary">{tool.category}</Badge>
+        </div>
       </CardHeader>
       <CardContent className="flex-1 space-y-3">
         <p className="text-muted-foreground">{tool.description}</p>

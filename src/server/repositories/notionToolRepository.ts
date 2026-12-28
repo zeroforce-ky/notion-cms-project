@@ -29,13 +29,14 @@ const readValue = (property: Property | undefined) => {
   }
 };
 
-const toRecord = ({ id, properties }: PageObjectResponse) => ({
+const toRecord = ({ id, created_time, properties }: PageObjectResponse) => ({
   id,
   name: readValue(properties["이름"]),
   category: readValue(properties["카테고리"]),
   description: readValue(properties["설명"]),
   url: readValue(properties["URL"]),
   rating: readValue(properties["평점"]),
+  createdAt: created_time,
 });
 
 export const createNotionToolRepository = (

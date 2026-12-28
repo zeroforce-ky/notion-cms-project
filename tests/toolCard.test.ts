@@ -11,6 +11,8 @@ const tool: Tool = {
   description: "AI 어시스턴트",
   url: "https://claude.ai",
   rating: 5,
+  createdAt: "2026-01-01T00:00:00.000Z",
+  isNew: false,
 };
 
 const render = (value: Tool) => renderToStaticMarkup(createElement(ToolCard, { tool: value }));
@@ -25,6 +27,11 @@ describe("ToolCard", () => {
     expect(html).toContain('href="https://claude.ai"');
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
+  });
+
+  it("새 항목에만 NEW 배지를 표시한다", () => {
+    expect(render({ ...tool, isNew: true })).toContain("NEW");
+    expect(render(tool)).not.toContain("NEW");
   });
 
   it("평점이 없어도 표시한다", () => {

@@ -7,6 +7,7 @@ Notion을 CMS로 활용해 AI 도구를 모으고 카테고리별로 찾아보�
 - Notion에서 `공개`로 표시한 도구를 평점 순으로 표시
 - 카테고리 필터, 이름·설명 검색, 평점순·이름순 정렬
 - 도구 공식 사이트 바로가기
+- 등록한 지 7일이 안 된 도구에 `NEW` 배지
 - Notion 수정 사항은 재배포 없이 약 5분 뒤 반영
 
 배포 주소: https://notion-cms-project-swart.vercel.app/tools
