@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="flex h-14 items-center justify-between border-b px-4">
       <Link href="/" className="font-semibold">
-        Starter Kit
+        AI 도구 큐레이션
       </Link>
       <ThemeToggle />
     </header>

@@ -1,7 +1,10 @@
 {
-  "name": "my-starter-kit",
+  "name": "ai-tool-curation",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,6 +19,7 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@electric-sql/pglite": "^0.6.4",
+    "@notionhq/client": "^5.35.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "drizzle-orm": "^0.45.4",

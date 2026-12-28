@@ -9,8 +9,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Starter Kit",
-  description: "Next.js + shadcn/ui Starter Kit",
+  title: "AI 도구 큐레이션",
+  description: "쓸 만한 AI 도구를 카테고리별로 모아 봅니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
