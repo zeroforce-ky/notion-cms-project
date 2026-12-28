@@ -9,6 +9,8 @@ Notion을 CMS로 활용해 AI 도구를 모으고 카테고리별로 찾아보�
 - 도구 공식 사이트 바로가기
 - Notion 수정 사항은 재배포 없이 약 5분 뒤 반영
 
+배포 주소: https://notion-cms-project-swart.vercel.app/tools
+
 자세한 내용은 [PRD](docs/PRD.md)를 참고하세요.
 
 ## 시작하기
