@@ -1,7 +1,11 @@
 import "server-only";
 import { createDatabase } from "@/server/db/client";
+import { createNotionClient } from "@/server/notion/client";
+import { readNotionEnv } from "@/server/notion/env";
 import { createRepositories } from "@/server/repositories";
+import { createNotionToolRepository } from "@/server/repositories/notionToolRepository";
 import { createTaskService, type TaskService } from "@/server/services/taskService";
+import { createToolService } from "@/server/services/toolService";
 
 // 개발 모드의 HMR에서도 DB 연결을 하나만 유지한다
 const globalStore = globalThis as typeof globalThis & {
@@ -23,4 +27,10 @@ export function getTaskService() {
     throw error;
   });
   return globalStore.taskService;
+}
+
+export function getToolService() {
+  const { token, dataSourceId } = readNotionEnv();
+  const repository = createNotionToolRepository(createNotionClient(token), dataSourceId);
+  return createToolService({ repository });
 }

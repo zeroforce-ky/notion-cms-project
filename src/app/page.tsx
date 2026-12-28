@@ -8,8 +8,8 @@ export default function HomePage() {
       <p className="max-w-md text-muted-foreground">
         쓸 만한 AI 도구를 카테고리별로 모아 봅니다.
       </p>
-      <Link href="/dashboard" className={buttonVariants()}>
-        대시보드 열기
+      <Link href="/tools" className={buttonVariants()}>
+        도구 둘러보기
       </Link>
     </main>
   );
