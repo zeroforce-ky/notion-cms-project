@@ -131,5 +131,6 @@ tests/            # 단위·통합·E2E 테스트
 | `playwright` | 브라우저 조작과 화면 확인 |
 | `shadcn` | 컴포넌트 검색과 설치 |
 | `sequential-thinking` | 복잡한 문제의 단계별 분석 |
+| `shrimp-task-manager` | 작업 분해와 진행 관리 (데이터는 `%USERPROFILE%\.shrimp-data`에 저장) |
 
 `cmd /c`는 Windows용입니다. macOS, Linux에서는 `command`를 `npx`로 바꾸고 `args`의 `/c`, `npx`를 빼세요.
