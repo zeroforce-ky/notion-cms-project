@@ -2,10 +2,10 @@
 
 ## 1. 프로젝트
 
-- 이름: **Notion CMS Blog**
+- 이름: **AI 도구 큐레이션**
 - 스택: Next.js 16.5 (App Router), React 19, TypeScript 6 (strict), Tailwind CSS 4, shadcn/ui (Base UI), Zod 4, Vitest, Playwright
-- 기능 범위의 기준은 `docs/PRD.md`, 작업 순서의 기준은 `docs/ROADMAP.md`이다. 현재 두 문서의 대상은 **AI 도구 큐레이션**(`/tools`)이다.
-- **PRD에 없는 블로그 기능(글 목록, 상세 페이지, 본문 렌더링, 댓글 등)을 프로젝트 이름만 보고 추가하지 않는다.** 필요하면 PRD 수정부터 요청한다.
+- 기능 범위의 기준은 `docs/PRD.md`, 작업 순서의 기준은 `docs/ROADMAP.md`이다. 핵심 화면은 `/tools`이다.
+- PRD에 없는 기능(상세 페이지, 본문 렌더링, 댓글 등)은 추가하지 않는다. 필요하면 PRD 수정부터 요청한다.
 - Notion 연동은 아직 구현 전이다. `tasks` 관련 코드는 스타터 예제이다.
 
 ## 2. 구조
