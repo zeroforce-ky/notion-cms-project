@@ -26,10 +26,10 @@
 
 ### 작업
 
-- [ ] Notion에 `AI Tools` 데이터베이스 생성 (필드: 이름, 카테고리, 설명, URL, 평점, 공개)
+- [x] Notion에 `AI Tools` 데이터베이스 생성 (필드: 이름, 카테고리, 설명, URL, 평점, 공개)
 - [ ] 읽기 권한만 가진 integration을 만들고 DB에 연결
-- [ ] 샘플 5건 입력 (비공개 1건, 평점 없는 항목 1건 포함)
-- [ ] `.env.local`에 `NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID` 작성
+- [x] 샘플 5건 입력 (비공개 1건, 평점 없는 항목 1건 포함)
+- [x] `.env.local`에 `NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID` 작성
 
 ### 이 순서인 이유
 
@@ -48,11 +48,11 @@
 
 ### 작업
 
-- [ ] `npm install` 후 `@notionhq/client` 설치
-- [ ] `.env.example`에 `NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID` 추가
-- [ ] `package.json`에 `engines.node` 지정 (Node.js 24)
-- [ ] 메타데이터와 홈 화면 문구를 AI 도구 큐레이션으로 변경
-- [ ] `notionVersion: "2026-12-01"`로 1회 조회해 연결 확인 (확인용 코드는 커밋하지 않음)
+- [x] `npm install` 후 `@notionhq/client` 설치
+- [x] `.env.example`에 `NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID` 추가
+- [x] `package.json`에 `engines.node` 지정 (Node.js 24)
+- [x] 메타데이터와 홈 화면 문구를 AI 도구 큐레이션으로 변경
+- [x] `notionVersion: "2026-12-01"`로 1회 조회해 연결 확인 (확인용 코드는 커밋하지 않음)
 
 ### 이 순서인 이유
 
@@ -71,12 +71,12 @@
 
 ### 작업
 
-- [ ] `src/server/dto/tool.ts`: Zod 스키마와 `Tool` 타입
-- [ ] 환경 변수 검증 (없으면 변수 이름을 담은 오류)
-- [ ] 서버 전용 Notion `Client` 생성 모듈
-- [ ] `ToolRepository` 인터페이스
-- [ ] `ToolCard` 컴포넌트 (`card`, `badge`, `button` 재사용)
-- [ ] shadcn/ui `skeleton` 추가
+- [x] `src/server/dto/tool.ts`: Zod 스키마와 `Tool` 타입
+- [x] 환경 변수 검증 (없으면 변수 이름을 담은 오류)
+- [x] 서버 전용 Notion `Client` 생성 모듈
+- [x] `ToolRepository` 인터페이스
+- [x] `ToolCard` 컴포넌트 (`card`, `badge`, `button` 재사용)
+- [x] shadcn/ui `skeleton` 추가
 
 ### 이 순서인 이유
 
@@ -95,14 +95,14 @@
 
 ### 작업 (위에서부터 순서대로)
 
-- [ ] Service 테스트 작성 (정렬, 평점 없음, 잘못된 항목, 빈 목록)
-- [ ] `notionToolRepository.ts`: `filter_properties`에 6개 필드 지정, `공개` 필터, `has_more` 페이지네이션
-- [ ] `toolService.ts`: 평점 내림차순 정렬, 잘못된 항목 제외와 로그 기록
-- [ ] `container.ts`에 `getToolService` 추가
-- [ ] `/tools` 페이지: Server Component, `revalidate = 300`, 반응형 카드 그리드
-- [ ] 카테고리 필터 (`전체` 포함)
-- [ ] 공식 사이트 바로가기 (새 탭)
-- [ ] 로딩, 오류(다시 시도), 빈 상태 화면
+- [x] Service 테스트 작성 (정렬, 평점 없음, 잘못된 항목, 빈 목록)
+- [x] `notionToolRepository.ts`: `filter_properties`에 6개 필드 지정, `공개` 필터, `has_more` 페이지네이션
+- [x] `toolService.ts`: 평점 내림차순 정렬, 잘못된 항목 제외와 로그 기록
+- [x] `container.ts`에 `getToolService` 추가
+- [x] `/tools` 페이지: Server Component, `revalidate = 300`, 반응형 카드 그리드
+- [x] 카테고리 필터 (`전체` 포함)
+- [x] 공식 사이트 바로가기 (새 탭)
+- [x] 로딩, 오류(다시 시도), 빈 상태 화면
 
 ### 이 순서인 이유
 
@@ -116,10 +116,10 @@
 
 ### MVP 검증 (5분)
 
-- [ ] `npm run lint` → `typecheck` → `test` → `build` → `test:e2e`
-- [ ] 모바일 1열, 태블릿 2열, 데스크톱 3열 확인
-- [ ] 클라이언트 번들에 토큰이 없는지 확인
-- [ ] `build` 후 `start` 상태에서 Notion 수정이 약 5분 뒤 반영되는지 확인 (반영 대기 시간은 별도)
+- [x] `npm run lint` → `typecheck` → `test` → `build` → `test:e2e`
+- [x] 모바일 1열, 태블릿 2열, 데스크톱 3열 확인
+- [x] 클라이언트 번들에 토큰이 없는지 확인
+- [x] `build` 후 `start` 상태에서 Notion 수정이 약 5분 뒤 반영되는지 확인 (반영 대기 시간은 별도)
 
 ---
 
@@ -129,9 +129,9 @@
 
 ### 작업
 
-- [ ] 이름과 설명 검색
-- [ ] 정렬 변경 (평점순, 이름순)
-- [ ] 검색, 카테고리, 정렬의 조합 테스트
+- [x] 이름과 설명 검색
+- [x] 정렬 변경 (평점순, 이름순)
+- [x] 검색, 카테고리, 정렬의 조합 테스트
 
 **후보 (이번 범위에 넣지 않음):** 태그(DB 필드 추가 필요), 상세 페이지와 Notion 본문 렌더링
 
@@ -154,9 +154,9 @@ MVP가 동작한 뒤에 붙여야 범위가 늘어도 핵심 기능이 늦어지
 ### 작업
 
 - [ ] 접근성(키보드 조작, 대비)과 반응형 점검
-- [ ] `/tools` E2E 테스트 작성 (테스트용 데이터 대체 방법 결정)
-- [ ] 스타터 데모(`/dashboard`, `/api/tasks`) 처리
-- [ ] README의 현재 상태 갱신
+- [x] `/tools` E2E 테스트 작성 (테스트용 데이터 대체 방법 결정)
+- [x] 스타터 데모(`/dashboard`, `/api/tasks`) 처리
+- [x] README의 현재 상태 갱신
 - [ ] Vercel에 환경 변수 등록 후 배포
 - [ ] 배포 환경에서 재검증 동작 확인
 
