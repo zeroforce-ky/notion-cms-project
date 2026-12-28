@@ -12,8 +12,5 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.ts"],
-    env: { DATABASE_URL: "", PGLITE_DATA_DIR: "memory://" },
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
   },
 });

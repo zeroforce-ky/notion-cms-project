@@ -6,25 +6,24 @@
 - 스택: Next.js 16.5 (App Router), React 19, TypeScript 6 (strict), Tailwind CSS 4, shadcn/ui (Base UI), Zod 4, Vitest, Playwright
 - 기능 범위의 기준은 `docs/PRD.md`, 작업 순서의 기준은 `docs/ROADMAP.md`이다. 핵심 화면은 `/tools`이다.
 - PRD에 없는 기능(상세 페이지, 본문 렌더링, 댓글 등)은 추가하지 않는다. 필요하면 PRD 수정부터 요청한다.
-- Notion 연동은 아직 구현 전이다. `tasks` 관련 코드는 스타터 예제이다.
 
 ## 2. 구조
 
 | 위치 | 역할 |
 |---|---|
-| `src/app/` | 페이지, Route Handler (Controller) |
+| `src/app/` | 페이지 (Controller) |
 | `src/components/ui/` | shadcn/ui 컴포넌트 |
 | `src/components/layout/`, `src/components/<기능>/` | 화면 컴포넌트 |
-| `src/server/services/` | 비즈니스 로직, 트랜잭션 |
-| `src/server/repositories/` | DB, 외부 API 접근 |
+| `src/server/services/` | 비즈니스 로직 |
+| `src/server/repositories/` | Notion 조회 |
 | `src/server/dto/` | Zod 스키마, DTO 타입 |
-| `src/server/http/` | API 응답, 에러 |
+| `src/server/notion/` | Client, 환경 변수 |
 | `src/server/container.ts` | 의존성 조립 |
 | `tests/`, `tests/e2e/` | Vitest, Playwright |
 
 ## 3. 코드 규칙
 
-- 들여쓰기 2칸, camelCase. 파일명도 camelCase (`taskService.ts`, `themeToggle.tsx`). `src/components/ui/`와 Next.js 예약 파일명은 예외.
+- 들여쓰기 2칸, camelCase. 파일명도 camelCase (`toolService.ts`, `themeToggle.tsx`). `src/components/ui/`와 Next.js 예약 파일명은 예외.
 - 식별자는 영어, 주석은 한국어로 비즈니스 로직에만 쓴다.
 - `tsconfig.json`의 `strict`를 끄지 않는다. `any`, `@ts-ignore`, `eslint-disable`로 오류를 숨기지 않는다.
 - import는 `@/*` 별칭을 사용한다.
@@ -32,17 +31,14 @@
 
 ## 4. 계층 규칙
 
-- 호출 방향: Controller → Service → Repository. 페이지와 Route Handler는 `container.ts`의 `getXxxService()`만 호출한다.
+- 호출 방향: Controller → Service → Repository. 페이지는 `container.ts`의 `getXxxService()`만 호출한다.
 - Server Component에서 Service를 직접 호출한다. 화면 조회용 API 라우트를 만들지 않는다.
 - 서버 전용 모듈에는 `import "server-only"`를 넣는다. 클라이언트 컴포넌트는 서버 코드를 `import type`으로만 가져온다.
-- 외부 데이터(요청 본문, Notion 응답)는 Zod로 검증한 뒤 DTO로 반환한다.
-- API 라우트는 `handle`, `ok`, `readJson` (`@/server/http/response`)과 `AppError` (`@/server/http/errors`)를 사용한다.
-- DB 쓰기가 여러 개면 하나의 트랜잭션으로 묶는다. 읽기 전용 Notion 조회에는 트랜잭션을 만들지 않는다.
+- 외부 데이터(Notion 응답)는 Zod로 검증한 뒤 DTO로 반환한다.
 
 | O | X |
 |---|---|
-| `(await getTaskService()).list()` | 페이지에서 `db.select()` 또는 Notion `Client` 호출 |
-| `handle(async () => ok(data))` | `Response.json(data)` 직접 반환 |
+| `getToolService().list()` | 페이지에서 Notion `Client` 호출 |
 
 ## 5. Notion 규칙
 
@@ -69,11 +65,9 @@
 |---|---|
 | 환경 변수 추가 | `.env.example`, `README.md` |
 | Notion 필드 변경 | `docs/PRD.md`, DTO, Repository의 `filter_properties`, 테스트 |
-| DB 스키마 변경 | `src/server/db/schema.ts` → `npm run db:generate` → `drizzle/` 커밋 |
 | Service, Repository 추가 | `src/server/container.ts`, `tests/` |
 | 명령어, 구조, API 변경 | `README.md` |
 | 로드맵 작업 완료 | `docs/ROADMAP.md` 체크박스 |
-| `tasks` 예제 제거 | `/dashboard`, `/api/tasks`, `src/components/tasks/`, Task 서버 코드, DB 설정, `tests/`, `README.md`, `.claude/`의 참조 |
 
 ## 8. 작업 흐름
 
@@ -85,7 +79,7 @@
 6. 커밋: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:` + 한국어 메시지
 
 - 단위 테스트는 실제 Notion을 호출하지 않는다. 가짜 Repository를 주입한다.
-- DB 테스트는 `memory://` PGlite를 사용한다.
+- E2E는 `TOOLS_FIXTURE=1` 개발 서버의 고정 데이터를 사용한다.
 
 ## 9. 판단 기준
 
@@ -94,13 +88,12 @@
 | 문서와 코드가 다름 | 현재 상태는 코드, 목표는 PRD를 기준으로 하고 차이를 보고 |
 | PRD와 ROADMAP이 다름 | PRD 우선 |
 | 학습 지식과 Next.js 동작이 다름 | `node_modules/next/dist/docs/` 우선 |
-| `/new-feature` 절차에 DB 단계가 있으나 Notion 기능임 | `schema.ts`, `db:generate`, `src/app/api/` 단계는 생략 |
 | MVP 범위 밖 요청이 아닌데 개선점을 발견 | 구현하지 말고 제안만 |
 
 ## 10. 금지
 
 - `.env*` 직접 수정 (`.env.example` 제외). 값이 필요하면 사용자에게 작성을 요청한다.
-- 비밀 값, `.data/` 커밋
+- 비밀 값 커밋
 - 테스트 삭제, 건너뛰기, 기대값 완화
 - 강제 push, 요청 없는 push
 - `AGENTS.md`의 Next.js 자동 생성 블록 삭제

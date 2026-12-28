@@ -1,40 +1,39 @@
 # AI 도구 큐레이션
 
-Notion을 CMS로 활용해 AI 도구를 모으고 카테고리별로 찾아보는 웹 프로젝트입니다. 비개발자도 Notion에서 콘텐츠를 관리할 수 있게 하는 것이 목표입니다.
+Notion을 CMS로 활용해 AI 도구를 모으고 카테고리별로 찾아보는 웹 프로젝트입니다. 비개발자도 Notion에서 콘텐츠를 관리할 수 있습니다.
 
-> **현재 상태:** 기획 단계입니다. 저장소에는 스타터 킷(작업 관리 대시보드)이 있고, AI 도구 목록(`/tools`)과 Notion 연동은 아직 구현 전입니다.
+## 기능
 
-## 계획한 기능
-
-- Notion에서 공개 표시한 도구를 평점 순으로 표시
-- 카테고리 필터
+- Notion에서 `공개`로 표시한 도구를 평점 순으로 표시
+- 카테고리 필터, 이름·설명 검색, 평점순·이름순 정렬
 - 도구 공식 사이트 바로가기
+- Notion 수정 사항은 재배포 없이 약 5분 뒤 반영
 
 자세한 내용은 [PRD](docs/PRD.md)를 참고하세요.
 
-## 기반 스택
-
-Next.js 16 · React 19 · Tailwind CSS 4 · shadcn/ui(Base UI) · Drizzle ORM · Zod 4 · Vitest · Playwright
-
 ## 시작하기
 
-```bash
-npm install
-npm run dev
-```
+1. Notion에 데이터베이스를 만듭니다. 속성 이름은 정확히 같아야 합니다.
 
-http://localhost:3000 에서 확인합니다. DB 설치는 필요 없습니다.
-`DATABASE_URL`이 없으면 내장 PostgreSQL(PGlite)을 `.data/pglite`에 만들고 자동으로 마이그레이션합니다.
+   | 속성 | 타입 |
+   |---|---|
+   | 이름 | 제목 |
+   | 카테고리 | 선택 (챗봇, 코딩, 이미지, 영상, 생산성) |
+   | 설명 | 텍스트 |
+   | URL | URL |
+   | 평점 | 숫자 (1~5, 선택) |
+   | 공개 | 체크박스 |
 
-## 외부 PostgreSQL 사용
+2. 읽기 권한만 가진 integration을 만들어 데이터베이스에 연결합니다.
+3. `.env.example`을 `.env.local`로 복사해 값을 채웁니다. `NOTION_DATA_SOURCE_ID`는 database ID가 아닙니다.
+4. 실행합니다.
 
-`.env.example`을 `.env.local`로 복사해 `DATABASE_URL`을 채운 뒤 실행합니다.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-```bash
-npm run db:migrate
-```
-
-PGlite는 한 프로세스에서만 쓸 수 있고 서버 디스크에 저장되므로, 배포할 때는 외부 PostgreSQL을 사용하세요.
+   http://localhost:3000/tools 에서 확인합니다.
 
 ## 명령어
 
@@ -42,10 +41,9 @@ PGlite는 한 프로세스에서만 쓸 수 있고 서버 디스크에 저장되
 |---|---|
 | `npm run lint` | ESLint |
 | `npm run typecheck` | 타입 검사 |
-| `npm test` | Service, API 테스트 |
-| `npm run build` | 프로덕션 빌드 |
-| `npm run test:e2e` | 브라우저 테스트 (`build` 후 실행) |
-| `npm run db:generate` | 스키마 변경 후 마이그레이션 생성 |
+| `npm test` | 단위 테스트 |
+| `npm run build` | 프로덕션 빌드 (Notion 환경 변수 필요) |
+| `npm run test:e2e` | 브라우저 테스트 (고정 데이터를 쓰는 개발 서버 실행) |
 
 E2E 테스트를 처음 실행하기 전에 `npx playwright install chromium`을 한 번 실행합니다.
 
@@ -53,41 +51,25 @@ E2E 테스트를 처음 실행하기 전에 `npx playwright install chromium`을
 
 ```
 src/
-  app/            # 페이지, Route Handler (Controller)
-  components/     # layout, tasks, ui(shadcn)
+  app/            # 페이지 (Controller)
+  components/     # layout, tools, ui(shadcn)
+  lib/            # 검색, 정렬 등 공용 함수
   server/
-    services/     # 비즈니스 로직, 트랜잭션
-    repositories/ # DB 접근
+    services/     # 비즈니스 로직
+    repositories/ # Notion 조회
     dto/          # Zod 스키마와 타입
-    db/           # 스키마, 연결
-    http/         # 공통 응답, 에러 처리
+    notion/       # Client, 환경 변수
     container.ts  # 의존성 조립
-drizzle/          # 마이그레이션
-tests/            # 단위·통합·E2E 테스트
+tests/            # 단위·E2E 테스트
 ```
 
-## API
+## 배포 (Vercel)
 
-| 메서드 | 경로 | 본문 |
-|---|---|---|
-| GET | `/api/tasks` | |
-| POST | `/api/tasks` | `{ "title": "..." }` |
-| PATCH | `/api/tasks/:id` | `{ "title"?: "...", "done"?: true }` |
-| DELETE | `/api/tasks/:id` | |
+저장소를 Vercel에 연결하고 환경 변수 `NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID`를 등록합니다. 빌드할 때 Notion을 조회하므로 첫 배포 전에 등록해야 합니다.
 
-```json
-{ "success": true, "data": {} }
-{ "success": false, "error": { "code": "VALIDATION_ERROR", "message": "..." } }
-```
+## 참고
 
-## 주의
-
-- 로그인과 권한 검사가 없습니다. 공개 배포 전에 추가하세요.
 - TypeScript는 6.0, ESLint는 9를 사용합니다. `eslint-config-next` 16.5가 상위 버전을 아직 지원하지 않습니다.
-
-## 새 기능 추가 순서
-
-`db/schema.ts` → `db:generate` → Repository → DTO → Service → Route Handler → 화면
 
 ## Claude Code 커맨드
 
